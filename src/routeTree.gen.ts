@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ComplaintsRouteImport } from './routes/complaints'
+import { Route as DepartmentsRouteImport } from './routes/departments'
+import { Route as PreventionRouteImport } from './routes/prevention'
+import { Route as RepeatRouteImport } from './routes/repeat'
+import { Route as RootCauseRouteImport } from './routes/root-cause'
+import { Route as SimilarRouteImport } from './routes/similar'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComplaintsRoute = ComplaintsRouteImport.update({
+  id: '/complaints',
+  path: '/complaints',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DepartmentsRoute = DepartmentsRouteImport.update({
+  id: '/departments',
+  path: '/departments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreventionRoute = PreventionRouteImport.update({
+  id: '/prevention',
+  path: '/prevention',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RepeatRoute = RepeatRouteImport.update({
+  id: '/repeat',
+  path: '/repeat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RootCauseRoute = RootCauseRouteImport.update({
+  id: '/root-cause',
+  path: '/root-cause',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SimilarRoute = SimilarRouteImport.update({
+  id: '/similar',
+  path: '/similar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/complaints': typeof ComplaintsRoute
+  '/departments': typeof DepartmentsRoute
+  '/prevention': typeof PreventionRoute
+  '/repeat': typeof RepeatRoute
+  '/root-cause': typeof RootCauseRoute
+  '/similar': typeof SimilarRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/complaints': typeof ComplaintsRoute
+  '/departments': typeof DepartmentsRoute
+  '/prevention': typeof PreventionRoute
+  '/repeat': typeof RepeatRoute
+  '/root-cause': typeof RootCauseRoute
+  '/similar': typeof SimilarRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/complaints': typeof ComplaintsRoute
+  '/departments': typeof DepartmentsRoute
+  '/prevention': typeof PreventionRoute
+  '/repeat': typeof RepeatRoute
+  '/root-cause': typeof RootCauseRoute
+  '/similar': typeof SimilarRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/complaints'
+    | '/departments'
+    | '/prevention'
+    | '/repeat'
+    | '/root-cause'
+    | '/similar'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/complaints'
+    | '/departments'
+    | '/prevention'
+    | '/repeat'
+    | '/root-cause'
+    | '/similar'
+  id:
+    | '__root__'
+    | '/'
+    | '/complaints'
+    | '/departments'
+    | '/prevention'
+    | '/repeat'
+    | '/root-cause'
+    | '/similar'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ComplaintsRoute: typeof ComplaintsRoute
+  DepartmentsRoute: typeof DepartmentsRoute
+  PreventionRoute: typeof PreventionRoute
+  RepeatRoute: typeof RepeatRoute
+  RootCauseRoute: typeof RootCauseRoute
+  SimilarRoute: typeof SimilarRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/complaints': {
+      id: '/complaints'
+      path: '/complaints'
+      fullPath: '/complaints'
+      preLoaderRoute: typeof ComplaintsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/departments': {
+      id: '/departments'
+      path: '/departments'
+      fullPath: '/departments'
+      preLoaderRoute: typeof DepartmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prevention': {
+      id: '/prevention'
+      path: '/prevention'
+      fullPath: '/prevention'
+      preLoaderRoute: typeof PreventionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/repeat': {
+      id: '/repeat'
+      path: '/repeat'
+      fullPath: '/repeat'
+      preLoaderRoute: typeof RepeatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/root-cause': {
+      id: '/root-cause'
+      path: '/root-cause'
+      fullPath: '/root-cause'
+      preLoaderRoute: typeof RootCauseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/similar': {
+      id: '/similar'
+      path: '/similar'
+      fullPath: '/similar'
+      preLoaderRoute: typeof SimilarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ComplaintsRoute: ComplaintsRoute,
+  DepartmentsRoute: DepartmentsRoute,
+  PreventionRoute: PreventionRoute,
+  RepeatRoute: RepeatRoute,
+  RootCauseRoute: RootCauseRoute,
+  SimilarRoute: SimilarRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
