@@ -78,10 +78,7 @@ export async function insertComplaints(drafts: ComplaintDraft[]): Promise<Compla
 export async function updateComplaintStatus(id: string, status: Status): Promise<Complaint> {
   const numericId = Number(id.replace("CMP-", ""));
   const { data, error } = await getPublicClient()
-    .from("complaints")
-    .update({ status })
-    .eq("id", numericId)
-    .select()
+    .rpc("set_complaint_status", { p_id: numericId, p_status: status })
     .single();
   if (error) {
     console.error("Complaint status update failed", error);

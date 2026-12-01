@@ -67,7 +67,30 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      set_complaint_status: {
+        Args: { p_id: number; p_status: string }
+        Returns: {
+          category: string
+          channel: string
+          complaint_date: string
+          created_at: string
+          customer: string
+          department: string
+          description: string
+          id: number
+          is_sample: boolean
+          priority: string
+          status: string
+          title: string
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "complaints"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
     }
     Enums: {
       [_ in never]: never

@@ -34,3 +34,4 @@ use the editor.
 - Similarity, repeat and pattern logic is pure code in src/lib/complaints.ts with tests in src/test/complaints.test.ts; keep it deterministic so SSR and browser match.
 - AI analysis runs only on the server (src/lib/ai.server.ts via ai.functions.ts) using the AI Gateway SDK with a strict JSON schema, so the UI can render structured causes and recommendations.
 - Repeat complaint = same complainant + same category more than once.
+- Complaint status changes go through the set_complaint_status database function; direct table UPDATE is revoked so visitors cannot edit complaint details.
