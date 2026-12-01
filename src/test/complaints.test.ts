@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findRepeats, findSimilar, similarity, type Complaint } from "@/lib/complaints";
+import { findRepeats, findSimilar, parseCsv, similarity, type Complaint } from "@/lib/complaints";
 
 const base: Complaint = { id: "1", title: "", description: "", department: "Billing", category: "Duplicate charge", priority: "High", status: "Open", customer: "A", channel: "Email", date: "2026-11-01" };
 
@@ -17,5 +17,11 @@ describe("complaint logic", () => {
     const r = findRepeats(list);
     expect(r).toHaveLength(1);
     expect(r[0]?.customer).toBe("A");
+  });
+  it("parses CSV rows as new open complaints without assigning IDs in the browser", () => {
+    const rows = parseCsv("title,description,department,category,priority,customer,channel,date\nDouble charged,Two payments were taken,Billing,Duplicate charge,High,Neha Kapoor,Email,2026-12-01");
+    expect(rows).toEqual([{ title: "Double charged", description: "Two payments were taken", department: "Billing", category: "Duplicate charge", priority: "High", customer: "Neha Kapoor", channel: "Email", date: "2026-12-01" }]);
+    expect(rows[0]).not.toHaveProperty("id");
+    expect(rows[0]).not.toHaveProperty("status");
   });
 });

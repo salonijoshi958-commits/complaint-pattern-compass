@@ -12,7 +12,11 @@ export interface Complaint {
   customer: string;
   channel: string;
   date: string; // YYYY-MM-DD
+  isSample?: boolean;
+  updatedAt?: string;
 }
+
+export type ComplaintDraft = Omit<Complaint, "id" | "status" | "isSample" | "updatedAt">;
 
 export const DEPARTMENTS = [
   "Billing",
@@ -162,9 +166,10 @@ export function countBy<T>(list: T[], key: (t: T) => string) {
 }
 
 /** Parse CSV with header: title,description,department,category,priority,customer,channel,date */
-export function parseCsv(text: string, startId: number): Complaint[] {
+export function parseCsv(text: string): ComplaintDraft[] {
   const rows = text.trim().split(/\r?\n/);
   const header = (rows.shift() ?? "").split(",").map((h) => h.trim().toLowerCase());
+  if (!header.includes("title") || !header.includes("description")) throw new Error("The CSV needs title and description columns.");
   const splitRow = (r: string) => {
     const cells: string[] = [];
     let cur = "";
@@ -181,21 +186,20 @@ export function parseCsv(text: string, startId: number): Complaint[] {
   };
   return rows
     .filter((r) => r.trim())
-    .map((r, i) => {
+    .map((r) => {
       const cells = splitRow(r);
       const get = (k: string) => cells[header.indexOf(k)] ?? "";
       const pr = get("priority") as Priority;
       return {
-        id: `CMP-${startId + i}`,
-        title: get("title") || "Untitled complaint",
-        description: get("description"),
-        department: get("department") || "Customer Service",
-        category: get("category") || "General",
+        title: get("title").slice(0, 160) || "Untitled complaint",
+        description: get("description").slice(0, 3000),
+        department: get("department").slice(0, 80) || "Customer Service",
+        category: get("category").slice(0, 100) || "General",
         priority: PRIORITIES.includes(pr) ? pr : "Medium",
-        status: "Open" as Status,
-        customer: get("customer") || "Anonymous",
-        channel: get("channel") || "Web Form",
+        customer: get("customer").slice(0, 120) || "Anonymous",
+        channel: get("channel").slice(0, 60) || "Web Form",
         date: get("date") || new Date().toISOString().slice(0, 10),
       };
-    });
+    })
+    .filter((c) => c.description.trim());
 }

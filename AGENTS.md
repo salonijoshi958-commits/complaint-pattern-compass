@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Complaint data lives in a React context (src/lib/complaint-store.tsx) seeded with deterministic sample data; no database yet, because the user asked for a demo on sample data.
+- Complaint data is persisted in Lovable Cloud and exposed through React context in src/lib/complaint-store.tsx; deterministic sample rows are seeded in the database, not on page load.
 - Similarity, repeat and pattern logic is pure code in src/lib/complaints.ts with tests in src/test/complaints.test.ts; keep it deterministic so SSR and browser match.
 - AI analysis runs only on the server (src/lib/ai.server.ts via ai.functions.ts) using the AI Gateway SDK with a strict JSON schema, so the UI can render structured causes and recommendations.
 - Repeat complaint = same complainant + same category more than once.

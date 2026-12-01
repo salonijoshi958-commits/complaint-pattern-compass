@@ -47,14 +47,14 @@ export function InsightView({ insight, error, pending, show }: { insight: AiInsi
   if (!insight)
     return (
       <div className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
-        Choose a scope and press the button to generate AI insights.
+        No sample AI results are shown. Choose a scope and press the button to generate live AI insights from the current complaints.
       </div>
     );
   return (
     <div className="space-y-6">
       <div className="rounded-xl bg-brand p-5 text-primary-foreground">
-        <div className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide opacity-80">
-          <Sparkles className="size-3.5" /> AI summary
+        <div className="mb-1 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide opacity-80">
+          <Sparkles className="size-3.5" /> Live AI-generated summary · Not a sample result
         </div>
         <p className="text-sm leading-relaxed">{insight.summary}</p>
       </div>

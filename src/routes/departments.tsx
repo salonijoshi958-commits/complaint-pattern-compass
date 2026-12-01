@@ -49,7 +49,9 @@ function DepartmentsPage() {
         </div>
       </Panel>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {rows.map((r) => (
+        {rows.map((r) => {
+          const categoryGroups = findPatterns(complaints.filter((c) => c.department === r.name));
+          return (
           <div key={r.name} className="rounded-xl border bg-card p-5 shadow-card">
             <div className="flex items-center justify-between">
               <h3 className="font-semibold">{r.name}</h3>
@@ -63,8 +65,20 @@ function DepartmentsPage() {
               <div className="rounded-lg bg-secondary p-2"><dt className="text-muted-foreground">Open</dt><dd className="text-base font-semibold">{r.Open}</dd></div>
             </dl>
             <div className="mt-3 text-xs text-muted-foreground">Top issue: <span className="font-medium text-foreground">{r.top}</span></div>
+            <div className="mt-4 border-t pt-3">
+              <div className="mb-2 text-xs font-medium text-muted-foreground">Categories in this department</div>
+              <div className="flex flex-wrap gap-2">
+                {categoryGroups.map((g) => (
+                  <span key={g.category} className="rounded-full bg-secondary px-2.5 py-1 text-xs text-secondary-foreground">
+                    {g.category} <strong>{g.count}</strong>
+                  </span>
+                ))}
+                {!categoryGroups.length && <span className="text-xs text-muted-foreground">No complaints yet</span>}
+              </div>
+            </div>
           </div>
-        ))}
+          );
+        })}
       </div>
     </>
   );

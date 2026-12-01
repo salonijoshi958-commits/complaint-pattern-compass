@@ -110,7 +110,7 @@ function Dashboard() {
           {complaints.slice(0, 6).map((c) => (
             <div key={c.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3">
               <div className="min-w-0">
-                <div className="truncate font-medium">{c.title}</div>
+                <div className="flex flex-wrap items-center gap-2"><span className="truncate font-medium">{c.title}</span>{c.isSample && <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-medium text-secondary-foreground">Sample</span>}</div>
                 <div className="text-xs text-muted-foreground">{c.id} · {c.department} · {c.customer} · {c.date}</div>
               </div>
               <Pill value={c.priority} />

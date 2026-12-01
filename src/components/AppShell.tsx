@@ -54,7 +54,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Brand />
         <NavLinks />
         <div className="mt-auto rounded-lg bg-sidebar-accent p-3 text-xs text-sidebar-foreground/80">
-          Demo mode: sample data is loaded. Changes last until the page is reloaded.
+          Shared workspace: complaints and status changes are saved. Sample records are clearly labelled.
         </div>
       </aside>
       <header className="sticky top-0 z-30 flex items-center justify-between bg-sidebar px-4 py-3 text-sidebar-foreground lg:hidden">
